@@ -1,8 +1,8 @@
 proc run_timing {} {
     read_libs $::env(STA_LIBRARY)
-    read_netlist $::env(STA_NETLIST)
-    init_design
+    read_netlist $::env(STA_NETLIST) -top sequential_timing
     read_sdc $::env(STA_CONSTRAINTS)
+    init_design
     update_timing
     check_timing > timing-check.rpt
 

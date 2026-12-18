@@ -1,0 +1,9 @@
+cell,cell_class,after_mapping,after_optimization
+DFFQXLHVT,sequential,32,32
+DFFHQX1HVT,sequential,1,1
+ADDFX1HVT,combinational,7,7
+OAI22XLHVT,combinational,6,6
+OAI22X1HVT,combinational,2,2
+XNOR2X1HVT,combinational,2,2
+INVXLHVT,combinational,8,8
+INVX1HVT,combinational,1,1

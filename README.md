@@ -1,8 +1,8 @@
 # Digital IC Synthesis and STA
 
-Two projects from my university studies in digital IC design. I used Cadence Genus to map a registered arithmetic datapath to a 45 nm standard-cell library, then used Cadence Tempus and batch automation to measure constraint sensitivity on a separate registered design.
+Two digital IC case studies from my university coursework. I synthesized and analyzed an 8-bit reference datapath in Cadence Genus and automated constraint sweeps on a separate 4-bit reference datapath in Cadence Tempus.
 
-## Logic Synthesis and Technology Mapping of an 8-bit Registered Arithmetic Datapath
+## RTL-to-gate synthesis and technology mapping
 
 I followed the datapath from elaboration through generic synthesis, technology mapping, and post-map optimization. The mapped datapath used **59 HVT standard cells**, including 33 flip-flops. At a **2.0 ns** clock period (500 MHz), the worst reported setup path had **+1.359 ns** slack and zero total negative slack.
 
@@ -19,7 +19,7 @@ I followed the datapath from elaboration through generic synthesis, technology m
 
 [Datapath architecture, Genus flow, and critical path](docs/logic-synthesis.md)
 
-## Static Timing Analysis and Automated Timing Constraint Sensitivity Analysis
+## Automated STA and constraint sensitivity
 
 I ran **15 Tempus scenarios** on a fixed netlist, varying one clock or I/O constraint at a time. The worst path endpoints remained consistent within each group. All 15 late-timing scenarios met their requirements.
 

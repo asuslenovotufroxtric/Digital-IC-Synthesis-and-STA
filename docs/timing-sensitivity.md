@@ -1,6 +1,15 @@
-# Static Timing Analysis and Automated Timing Constraint Sensitivity Analysis
+# Automated Static Timing Analysis and Constraint Sensitivity
 
-I used a fixed 59-cell netlist of a 4-bit, two-stage design. Logic ahead of the first register computes add, XOR, AND, or OR from `A` and `B`, selected by `S`. The registered select controls increment, decrement, XOR with a constant, or rotate between stages. An increment by three drives output `Y` from the second stage. This structure provides distinct input-to-register, register-to-register, and register-to-output paths.
+I used a fixed, 59-cell mapped netlist of a 4-bit reference design. Its first register stage captures a selected function of `A` and `B` alongside the select bits `S`. The second stage captures a transformation of the registered data using the registered select. Output `Y` adds three to the second-stage result. [Authorized reference RTL](../sta/sequential_timing.sv)
+
+![Two rising-edge register stages separate the input-to-register, register-to-register, and register-to-output timing paths.](../figures/timing/sequential-timing-architecture.png)
+
+| Select | Before stage 1 | Between stages |
+| --- | --- | --- |
+| `00` | Add | Increment |
+| `01` | XOR | Decrement |
+| `10` | AND | XOR with `4'b1010` |
+| `11` | OR | Rotate left one bit |
 
 ## Analysis setup
 
@@ -24,7 +33,9 @@ For each scenario I examined Path 1 from the relevant late-timing path group. Wi
 
 The register-to-register path used 68 ps of clock-to-Q, 185 ps of logic delay, and 32 ps of setup time. The input-to-register path had 198 ps of internal logic delay. The register-to-output path used 63 ps of clock-to-Q and 98 ps of logic delay. Tempus rounds the displayed arrival, required time, and slack independently, which explains the 1 ps difference when subtracting the displayed input-path values. [All 15 measured cases](../data/timing-sensitivity.csv)
 
-Linear extrapolation gives zero slack near a 0.285 ns clock for the register-to-register group, a 0.770 ns maximum input delay, and a 0.839 ns maximum output delay, with the other constraints fixed at their respective baseline values. All three thresholds lie outside the sampled ranges.
+### Estimated zero-slack thresholds
+
+The measured slopes are +1 ns/ns for clock period and −1 ns/ns for both maximum I/O delays. Linear extrapolation gives zero slack near a 0.285 ns clock for the register-to-register group, a 0.770 ns maximum input delay, and a 0.839 ns maximum output delay. These estimates assume constant path delays and all other constraints held at baseline. They fall outside the sampled ranges and apply only to their respective path groups.
 
 ### Baseline timing reports
 
@@ -38,15 +49,20 @@ The workflow generates and verifies 15 SDC files, with each case allowed to chan
 
 [Constraint validation output](../figures/timing/sta-constraint-validation.png) · [Batch timing results](../figures/timing/sta-batch-timing-results.png)
 
-Run with Python 3.8 or later, Cadence Tempus Stylus, an authorized HVT Liberty file, and the fixed mapped netlist for the `sequential_timing` top module. Run from the repository root and choose a new output directory for each invocation.
+Run from the repository root with Python 3.8 or later, Cadence Genus and Tempus Stylus, and an authorized HVT Liberty file. The dedicated Genus flow reads the baseline SDC and produces the `sequential_timing` gate-level netlist. The sweep uses that one netlist and library for all 15 cases. Choose a new output directory for each sweep.
 
 ```sh
+export GENUS_LIB=/path/to/fast_vdd1v0_basicCells_hvt.lib
+genus -files sta/synthesize_timing_netlist.tcl
+
 python3 sta/sweep.py run \
-  --library /path/to/fast_vdd1v0_basicCells_hvt.lib \
-  --netlist /path/to/sequential_timing_netlist.sv \
+  --library "$GENUS_LIB" \
+  --netlist build/sta-netlist/sequential_timing_netlist.sv \
   --output build/timing-sweep
 ```
 
 Use `python3 sta/sweep.py prepare --output build/constraints-check` to generate and validate the SDC files without Tempus. The batch writes individual timing reports, timing-check summaries, and transcripts alongside `results.csv`.
 
-[Baseline SDC](../sta/baseline.sdc) · [Batch driver](../sta/sweep.py) · [Tempus driver](../sta/run_timing.tcl)
+The published timing values come from the original fixed mapped netlist. A fresh mapping can change the cell mix, path names, and delays with the Genus release, Liberty file, or optimization settings. Use the newly generated CSV to evaluate a fresh run.
+
+[Genus netlist flow](../sta/synthesize_timing_netlist.tcl) · [Baseline SDC](../sta/baseline.sdc) · [Batch driver](../sta/sweep.py) · [Tempus driver](../sta/run_timing.tcl)
