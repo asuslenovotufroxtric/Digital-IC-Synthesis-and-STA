@@ -1,0 +1,5 @@
+*.docx
+*.pdf
+/build/
+/inputs/
+__pycache__/

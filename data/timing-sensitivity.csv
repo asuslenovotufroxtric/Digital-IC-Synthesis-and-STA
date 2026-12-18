@@ -1,0 +1,16 @@
+path_group,constraint,constraint_ns,startpoint,endpoint,arrival_ns,required_ns,slack_ns,status
+register_to_register,clock_period,2.00,data_r_reg[0]/CK,result_r_reg[3]/D,0.253,1.968,1.715,MET
+register_to_register,clock_period,1.50,data_r_reg[0]/CK,result_r_reg[3]/D,0.253,1.468,1.215,MET
+register_to_register,clock_period,1.00,data_r_reg[0]/CK,result_r_reg[3]/D,0.253,0.968,0.715,MET
+register_to_register,clock_period,0.80,data_r_reg[0]/CK,result_r_reg[3]/D,0.253,0.768,0.515,MET
+register_to_register,clock_period,0.60,data_r_reg[0]/CK,result_r_reg[3]/D,0.253,0.568,0.315,MET
+input_to_register,max_input_delay,0.05,B[0],data_r_reg[3]/D,0.248,0.969,0.720,MET
+input_to_register,max_input_delay,0.10,B[0],data_r_reg[3]/D,0.298,0.969,0.670,MET
+input_to_register,max_input_delay,0.20,B[0],data_r_reg[3]/D,0.398,0.969,0.570,MET
+input_to_register,max_input_delay,0.30,B[0],data_r_reg[3]/D,0.498,0.969,0.470,MET
+input_to_register,max_input_delay,0.40,B[0],data_r_reg[3]/D,0.598,0.969,0.370,MET
+register_to_output,max_output_delay,0.10,result_r_reg[1]/CK,Y[3],0.161,0.900,0.739,MET
+register_to_output,max_output_delay,0.20,result_r_reg[1]/CK,Y[3],0.161,0.800,0.639,MET
+register_to_output,max_output_delay,0.30,result_r_reg[1]/CK,Y[3],0.161,0.700,0.539,MET
+register_to_output,max_output_delay,0.40,result_r_reg[1]/CK,Y[3],0.161,0.600,0.439,MET
+register_to_output,max_output_delay,0.50,result_r_reg[1]/CK,Y[3],0.161,0.500,0.339,MET

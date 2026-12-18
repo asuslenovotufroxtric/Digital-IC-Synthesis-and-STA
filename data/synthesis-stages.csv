@@ -1,0 +1,5 @@
+stage,representation,instance_count,sequential_count,combinational_count,cell_area_library_units,vectorless_power_uW,worst_setup_slack_ps,total_negative_slack_ps,setup_violating_paths
+elaboration,generic leaf cells,176,33,143,,,,,
+generic synthesis,generic cells,121,33,88,,,,,
+technology mapping,HVT standard cells,59,33,26,243.846,54.2841,1359,0,0
+post-map optimization,HVT standard cells,59,33,26,243.846,54.2841,1359,0,0
